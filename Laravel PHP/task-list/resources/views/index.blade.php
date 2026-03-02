@@ -1,17 +1,14 @@
+<h1>
+    TASK LIST
+</h1>
+
 <div>
-    Hello I'm blade template
+    @if (count($tasks))
+        @foreach ($tasks as $task)
+            <div>{{ $task->title }}</div>
+        @endforeach
+        <div>we have</div>
+    @else
+        <div>we dont have</div>
+    @endif
 </div>
-
-@isset($name)
-    <div> lmao </div>
-@endisset
-
-@isset($name)
-    <div>The name is {{ $name }}</div>
-@endisset
-Here are your tasks:
-<ul>
-    @foreach ($tasks as $task)
-        <li>{{ $task }}</li>
-    @endforeach
-</ul>

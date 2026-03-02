@@ -55,15 +55,10 @@ $tasks = [
   ),
 ];
 
-Route::get('/', function () {
-    return view('index', [
-        'name' => 'Takman',
-        'tasks' => [
-            'Go to the store',
-            'Go to the bank',
-            'Go to the post office'
-        ]
-    ]);
+Route::get('/', function () use ($tasks) {
+  return view('index', [
+    'tasks' => $tasks
+  ]);
 });
 
 Route::get('/yes', function() {
